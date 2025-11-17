@@ -61,7 +61,7 @@ pip install flask mysql-connector-python
 - Ensure MySQL Server is running on `localhost`
 - Default credentials in the app are:
   - User: `root`
-  - Password: `Chintu-2005`
+  - Password: give your password
   
 ⚠️ **Important**: Update these credentials in `app.py` before production use!
 
@@ -84,6 +84,7 @@ http://localhost:5000
 DBMS/
 ├── app.py                 # Main Flask application
 ├── README.md             # This file
+├── .gitignore            # igonre .env file
 └── templates/
     ├── base.html         # Base template with navbar
     ├── index.html        # Home feed page
@@ -128,19 +129,12 @@ DBMS/
 
 ⚠️ **Important Security Considerations**:
 
-1. **Change the secret key** in `app.py`:
-   ```python
-   app.secret_key = 'your_secret_key_here'  # Change this!
-   ```
-
-2. **Update database credentials** before deploying:
+1. **Update database credentials** before deploying:
    - Update `host`, `user`, and `password` in `get_db_connection()` and `create_database_and_tables()`
 
-3. **Use environment variables** for sensitive data (recommended for production)
+2. **Use environment variables** for sensitive data (recommended for production)
 
-4. **Enable HTTPS** in production
-
-5. **Implement stronger password hashing** (bcrypt recommended over SHA-256)
+3. **Implement stronger password hashing** (bcrypt recommended over SHA-256)
 
 ## 📝 Usage Guide
 
@@ -188,9 +182,6 @@ DBMS/
 ### Port Already in Use
 - Flask runs on port 5000 by default
 - Change the port: `app.run(debug=True, port=5001)`
-
-### Import Errors
-- Reinstall dependencies: `pip install -r requirements.txt`
 
 ## 📈 Future Enhancements
 
