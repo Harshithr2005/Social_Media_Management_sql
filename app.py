@@ -8,7 +8,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 app = Flask(__name__)
-app.secret_key = 'your_secret_key_here'  # Change this to a random secret key
 
 def create_database_and_tables():
     """Create database and all tables if they don't exist"""
