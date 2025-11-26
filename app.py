@@ -3,11 +3,9 @@ import mysql.connector
 from mysql.connector import Error
 from datetime import datetime
 import hashlib
-import os
-from dotenv import load_dotenv
 
-load_dotenv()
 app = Flask(__name__)
+app.secret_key = 'SuperSecretKey'
 
 def create_database_and_tables():
     """Create database and all tables if they don't exist"""
@@ -16,7 +14,7 @@ def create_database_and_tables():
         conn = mysql.connector.connect(
             host="localhost",
             user="root",
-            password=os.getenv('password')
+            password="Chintu-2005"
         )
         cursor = conn.cursor()
         
@@ -95,7 +93,7 @@ def get_db_connection():
         conn = mysql.connector.connect(
             host="localhost",
             user="root",
-            password=os.getenv('password'),
+            password="Chintu-2005",
             database="Social_Media"
         )
         return conn
